@@ -31,7 +31,7 @@ export default function OrdersPage({ t, lang }) {
   return (
     <main>
       <div className="page-heading">
-        <span className="eyebrow">UY TEXTILE</span>
+        <span className="eyebrow">JASUR GURLAN</span>
         <h2>{t("trackOrdersTitle")}</h2>
       </div>
 

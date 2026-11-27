@@ -83,7 +83,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Farrux shop (Hozorosp) online store API",
+    description="Jasur Gurlan clothing store API",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -143,8 +143,8 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/")
 async def root():
     return {
-        "name": "Farrux shop (Hozorosp)",
-        "message": "Welcome to Farrux shop (Hozorosp) API",
+        "name": "Jasur Gurlan",
+        "message": "Welcome to Jasur Gurlan API",
         "status": "running",
     }
 
@@ -156,7 +156,7 @@ async def health():
         return {
             "status": "healthy",
             "database": "connected",
-            "application": "Farrux shop (Hozorosp)",
+            "application": "Jasur Gurlan",
         }
     except Exception:
         return {
@@ -167,7 +167,7 @@ async def health():
 @app.get("/api")
 async def api_info():
     return {
-        "project": "Farrux shop (Hozorosp)",
+        "project": "Jasur Gurlan",
         "version": "1.0.0",
         "environment": settings.APP_ENV,
     }

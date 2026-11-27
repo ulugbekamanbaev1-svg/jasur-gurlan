@@ -80,7 +80,7 @@ def _format_cart_message(items: list[dict], total: int, slot: str) -> str:
             "🌙 <b>Xaridingizni yakunlash vaqti keldi!</b>",
             "",
             "Savatingizda siz tanlagan mahsulotlar bor.",
-            "Farrux Shop sizni kutmoqda! ❤️",
+            "Jasur Gurlan sizni kutmoqda! ❤️",
         ]
     else:
         lines = [

@@ -1,4 +1,4 @@
-"""Публичные и админские маршруты Farrux Shop QR Premium."""
+"""Публичные и админские маршруты Jasur Gurlan QR."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ admin_router = APIRouter(
     dependencies=[Depends(require_admin)],
 )
 
-QR_COOKIE = "farrux_qr_vid"
+QR_COOKIE = "jasur_qr_vid"
 
 
 class QrEventIn(BaseModel):
@@ -426,7 +426,7 @@ async def download_qr_png(
         content=content,
         media_type="image/png",
         headers={
-            "Content-Disposition": 'attachment; filename="farrux-shop-qr.png"',
+            "Content-Disposition": 'attachment; filename="jasur-gurlan-qr.png"',
             "Cache-Control": "no-store",
         },
     )
@@ -442,7 +442,7 @@ async def download_qr_svg(request: Request):
         content=content,
         media_type="image/svg+xml",
         headers={
-            "Content-Disposition": 'attachment; filename="farrux-shop-qr.svg"',
+            "Content-Disposition": 'attachment; filename="jasur-gurlan-qr.svg"',
             "Cache-Control": "no-store",
         },
     )
@@ -475,7 +475,7 @@ async def download_qr_pdf(
     )
 
     suffix = "sheet" if sheet else "label"
-    filename = f"farrux-qr-{layout}-{suffix}.pdf"
+    filename = f"jasur-gurlan-qr-{layout}-{suffix}.pdf"
 
     return Response(
         content=content,

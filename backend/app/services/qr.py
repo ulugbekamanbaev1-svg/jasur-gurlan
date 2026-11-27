@@ -1,4 +1,4 @@
-"""Farrux Shop QR Premium: постоянная ссылка, Telegram deep link и печать.
+"""Jasur Gurlan QR: постоянная ссылка, Telegram deep link и печать.
 
 Ключевой принцип: QR-код всегда содержит один и тот же адрес
 ``<PUBLIC_API_URL>/qr?t=<QR_TOKEN>``. Меняются только настройки на сервере,
@@ -46,7 +46,7 @@ def qr_public_base_url() -> str:
 
 
 def qr_token() -> str:
-    return (settings.QR_TOKEN or "farrux").strip()
+    return (settings.QR_TOKEN or "jasur-gurlan").strip()
 
 
 def is_valid_token(value: str | None) -> bool:
@@ -227,12 +227,12 @@ def _register_label_fonts() -> tuple[str, str]:
 
     if regular_path:
         try:
-            pdfmetrics.registerFont(TTFont("FarruxQr", regular_path))
-            regular = "FarruxQr"
+            pdfmetrics.registerFont(TTFont("JasurQr", regular_path))
+            regular = "JasurQr"
 
             if bold_path:
-                pdfmetrics.registerFont(TTFont("FarruxQrBold", bold_path))
-                bold = "FarruxQrBold"
+                pdfmetrics.registerFont(TTFont("JasurQrBold", bold_path))
+                bold = "JasurQrBold"
             else:
                 bold = regular
         except Exception:
@@ -266,22 +266,22 @@ def _text_center(c, text, cx, y, font, size, color, char_space=0):
 
 LABEL_TEXTS = {
     "ru": {
-        "home_textile": "HOME TEXTILE",
-        "slogan": "YOUR HOME — YOUR COMFORT",
+        "home_textile": "CLOTHING FOR EVERY DAY",
+        "slogan": "YOUR STYLE — YOUR COMFORT",
         "scan": "SCAN TO VISIT OUR SHOP",
-        "thanks": "Спасибо, что выбираете Farrux Shop!",
+        "thanks": "Спасибо, что выбираете Jasur Gurlan!",
     },
     "uz": {
-        "home_textile": "UY TEKSTILI",
-        "slogan": "UYINGIZ — QULAYLIGINGIZ",
+        "home_textile": "HAR KUNGI KIYIM",
+        "slogan": "USLUBINGIZ — QULAYLIGINGIZ",
         "scan": "DO'KONIMIZGA O'TISH UCHUN SKANERLANG",
-        "thanks": "Farrux Shopni tanlaganingiz uchun rahmat!",
+        "thanks": "Jasur Gurlanni tanlaganingiz uchun rahmat!",
     },
     "uzc": {
-        "home_textile": "УЙ ТЕКСТИЛИ",
-        "slogan": "УЙИНГИЗ — ҚУЛАЙЛИГИНГИЗ",
+        "home_textile": "ҲАР КУНГИ КИЙИМ",
+        "slogan": "УСЛУБИНГИЗ — ҚУЛАЙЛИГИНГИЗ",
         "scan": "ДЎКОНИМИЗГА ЎТИШ УЧУН СКАНЕРЛАНГ",
-        "thanks": "Farrux Shopни танлаганингиз учун раҳмат!",
+        "thanks": "Jasur Gurlanни танлаганингиз учун раҳмат!",
     },
 }
 
@@ -339,7 +339,7 @@ def _draw_hangtag(c, x, y, w, h, qr_reader, fonts, margin_mm, texts=None):
     c.setLineWidth(0.5)
     c.circle(cx, hole_y, 2.0 * mm, stroke=1, fill=1)
 
-    _text_center(c, "FARRUX SHOP", cx, y + h - 14.0 * mm, bold, 9.6, GOLD, 0.7)
+    _text_center(c, "JASUR GURLAN", cx, y + h - 14.0 * mm, bold, 9.6, GOLD, 0.7)
     _text_center(
         c, texts["home_textile"], cx, y + h - 18.0 * mm, regular, 5.0, WHITE, 1.3
     )
@@ -391,7 +391,7 @@ def _draw_sticker(c, x, y, w, h, qr_reader, fonts, margin_mm, texts=None):
 
     cx = x + w / 2
 
-    _text_center(c, "FARRUX SHOP", cx, y + h - 5.6 * mm, bold, 8.0, GOLD, 0.55)
+    _text_center(c, "JASUR GURLAN", cx, y + h - 5.6 * mm, bold, 8.0, GOLD, 0.55)
     _text_center(
         c, texts["home_textile"], cx, y + h - 9.0 * mm, regular, 4.3, WHITE, 1.1
     )
@@ -479,8 +479,8 @@ def build_label_pdf(
     if not sheet:
         page_size = (width * mm, height * mm)
         c = canvas.Canvas(buffer, pagesize=page_size)
-        c.setTitle("Farrux Shop QR label")
-        c.setAuthor("Farrux Shop")
+        c.setTitle("Jasur Gurlan QR label")
+        c.setAuthor("Jasur Gurlan")
         draw_label(c, 0, 0, page_size[0], page_size[1])
         c.showPage()
         c.save()
@@ -488,8 +488,8 @@ def build_label_pdf(
 
     page_w, page_h = A4
     c = canvas.Canvas(buffer, pagesize=A4)
-    c.setTitle("Farrux Shop QR labels sheet")
-    c.setAuthor("Farrux Shop")
+    c.setTitle("Jasur Gurlan QR labels sheet")
+    c.setAuthor("Jasur Gurlan")
 
     outer = 8 * mm
     gap = 4 * mm
@@ -517,7 +517,7 @@ def build_label_pdf(
         outer,
         4 * mm,
         (
-            f"Farrux Shop QR • {width:g}×{height:g} мм • "
+            f"Jasur Gurlan QR • {width:g}×{height:g} мм • "
             f"{total} шт. на листе • печать 100% (без масштабирования)"
         ),
     )

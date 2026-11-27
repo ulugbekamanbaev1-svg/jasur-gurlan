@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Cap">
+  <rect width="800" height="800" fill="#efece6"/>
+  <circle cx="640" cy="160" r="120" fill="#e4dfd6"/>
+  <rect x="0" y="620" width="800" height="180" fill="#e4dfd6"/>
+  <g transform="translate(400 410)">
+    <path d="M-190 40 Q-190 -190 0 -210 Q190 -190 190 40 Z" fill="#e8e2d8" stroke="#cec7bb" stroke-width="5"/>
+    <path d="M-190 40 Q0 20 190 40 Q250 60 230 105 Q0 70 -230 105 Q-250 60 -190 40 Z"
+          fill="#dcd4c7" stroke="#cec7bb" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 -210 L0 30" stroke="#cec7bb" stroke-width="4"/>
+    <circle cx="0" cy="-218" r="10" fill="#cec7bb"/>
+  </g>
+</svg>

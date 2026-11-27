@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "Farrux shop (Hozorosp) API"
+    APP_NAME: str = "Jasur Gurlan API"
     APP_ENV: str = "development"
 
     DATABASE_URL: str
@@ -32,10 +32,10 @@ class Settings(BaseSettings):
     # Если пусто, используется первый origin из CORS_ORIGINS, начинающийся с https://
     PUBLIC_API_URL: str = ""
 
-    # ---------- Farrux Shop QR Premium ----------
+    # ---------- Jasur Gurlan QR ----------
     # Постоянный токен QR-кода. Менять его нельзя: уже напечатанные этикетки
     # перестанут работать. Он попадает в ссылку /qr?t=<token>.
-    QR_TOKEN: str = "farrux"
+    QR_TOKEN: str = "jasur-gurlan"
 
     # Публичный HTTPS-адрес backend, на котором живёт /qr.
     # Если пусто, используется PUBLIC_API_URL, затем первый https-origin из CORS_ORIGINS.
@@ -48,7 +48,7 @@ class Settings(BaseSettings):
 
     # Username Telegram-бота без @. Если пусто, backend один раз запросит
     # getMe у Telegram Bot API (BOT_TOKEN уже есть в настройках).
-    TELEGRAM_BOT_USERNAME: str = "uytextile_hozorospbot"
+    TELEGRAM_BOT_USERNAME: str = "jasurgurlan_bot"
 
     # Сколько дней хранить QR-атрибуцию заказа после открытия Mini App.
     QR_ATTRIBUTION_DAYS: int = 30
@@ -66,7 +66,7 @@ class Settings(BaseSettings):
     MAX_UPLOAD_MB: int = 5
     CART_REMINDER_DELAY_MINUTES: int = 60
 
-    # --- Farrux Currency ---
+    # --- Currency ---
     CURRENCY_ENABLED: bool = True
     CURRENCY_PROVIDER: str = "wasyt"
     CURRENCY_API_BASE_URL: str = "https://api.wasyt.uz"

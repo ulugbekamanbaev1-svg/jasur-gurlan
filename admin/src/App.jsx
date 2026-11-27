@@ -95,7 +95,7 @@ const SECTION_META = {
 };
 
 const EMPTY_SETTINGS = {
-  store_name: "Farrux shop (Hozorosp)",
+  store_name: "Jasur Gurlan",
   phone: "",
   address: "",
   working_hours: "",
@@ -103,12 +103,15 @@ const EMPTY_SETTINGS = {
   payment_info: "",
   instagram: "",
   telegram: "",
-  hero_title_ru: "",
-  hero_title_uz: "",
-  hero_title_uzc: "",
-  hero_text_ru: "",
-  hero_text_uz: "",
-  hero_text_uzc: "",
+  hero_title_ru: "Стиль начинается с одежды",
+  hero_title_uz: "Uslub kiyimdan boshlanadi",
+  hero_title_uzc: "Услуб кийимдан бошланади",
+  hero_text_ru:
+    "Футболки, рубашки и одежда для всей семьи — качество и комфорт на каждый день.",
+  hero_text_uz:
+    "Futbolkalar, ko'ylaklar va butun oila uchun kiyimlar — har kuni sifat va qulaylik.",
+  hero_text_uzc:
+    "Футболкалар, кўйлаклар ва бутун оила учун кийимлар — ҳар куни сифат ва қулайлик.",
   banner_active: false,
   banner_text_ru: "",
   banner_text_uz: "",
@@ -630,9 +633,9 @@ export default function App() {
 
       <aside className={`sidebar${sidebarCollapsed ? " collapsed" : ""}`}>
         <div className="admin-brand">
-          <div className="admin-logo">U</div>
+          <div className="admin-logo">J</div>
           <div className="brand-copy">
-            <h2>FARRUX SHOP</h2>
+            <h2>JASUR GURLAN</h2>
             <p>{t("controlPanel")}</p>
           </div>
         </div>
@@ -665,7 +668,7 @@ export default function App() {
         <div className="sidebar-footer">
           <div className="sidebar-status">
             <span className="online-dot" />
-            <span className="nav-label">Farrux shop (Hozorosp) v1.0</span>
+            <span className="nav-label">Jasur Gurlan v1.0</span>
           </div>
           <button
             type="button"

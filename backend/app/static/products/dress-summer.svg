@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Dress">
+  <rect width="800" height="800" fill="#f1e9e3"/>
+  <circle cx="640" cy="150" r="120" fill="#e6d8ce"/>
+  <rect x="0" y="620" width="800" height="180" fill="#e6d8ce"/>
+  <g transform="translate(400 390)">
+    <path d="M-80 -230 Q0 -195 80 -230 L120 -150 L85 -120 L190 230 Q0 285 -190 230 L-85 -120 L-120 -150 Z"
+          fill="#f7f1e9" stroke="#d9c8bc" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-80 -230 Q0 -170 80 -230" fill="none" stroke="#d9c8bc" stroke-width="5"/>
+    <path d="M-85 -120 Q0 -85 85 -120" fill="none" stroke="#e2d4c9" stroke-width="4"/>
+    <path d="M-140 90 Q0 130 140 90" fill="none" stroke="#e2d4c9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-160 160 Q0 200 160 160" fill="none" stroke="#e2d4c9" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

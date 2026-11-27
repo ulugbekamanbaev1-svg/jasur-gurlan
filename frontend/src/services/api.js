@@ -234,11 +234,11 @@ export async function syncCart(items, total) {
   }
 }
 
-// ---------------- Farrux Shop QR attribution ----------------
+// ---------------- Jasur Gurlan QR attribution ----------------
 
-const QR_ATTR_KEY = "farrux_qr_attribution";
-const QR_VISITOR_KEY = "farrux_qr_visitor_id";
-const QR_OPEN_SENT_KEY = "farrux_qr_open_sent";
+const QR_ATTR_KEY = "jasur_qr_attribution";
+const QR_VISITOR_KEY = "jasur_qr_visitor_id";
+const QR_OPEN_SENT_KEY = "jasur_qr_open_sent";
 
 function randomId() {
   try {
@@ -334,7 +334,7 @@ export async function sendQrMiniAppOpen(startParam) {
   return false;
 }
 
-// ---------------- Farrux QR Referral ----------------
+// ---------------- QR Referral ----------------
 
 async function tgGet(path) {
   const initData = window.Telegram?.WebApp?.initData || "";
@@ -391,7 +391,7 @@ export async function downloadReferralFile(kind = "png") {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = kind === "pdf" ? "farrux-referral.pdf" : "farrux-referral.png";
+  a.download = kind === "pdf" ? "jasur-gurlan-referral.pdf" : "jasur-gurlan-referral.png";
   document.body.appendChild(a);
   a.click();
   a.remove();

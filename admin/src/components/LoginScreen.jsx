@@ -86,7 +86,7 @@ export default function LoginScreen({ onLogin }) {
       >
         <h2 style={{ marginBottom: "8px", fontSize: "24px" }}>Вход в админку</h2>
         <p style={{ marginTop: 0, marginBottom: "20px", color: "#777", fontSize: "13px" }}>
-          Farrux shop (Hozorosp)
+          Jasur Gurlan
         </p>
 
         {error && (
@@ -173,7 +173,7 @@ export default function LoginScreen({ onLogin }) {
             >
               Адрес API (backend на Render), например:
               <br />
-              <code>https://farrux-api.onrender.com</code>
+              <code>https://jasur-gurlan-api.onrender.com</code>
             </label>
             <input
               type="url"

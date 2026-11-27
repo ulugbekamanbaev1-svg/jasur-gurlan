@@ -297,7 +297,7 @@ async def create_order(
             if variant is None and active_variants:
                 raise HTTPException(
                     status_code=422,
-                    detail=f"Выберите ширину ткани: {product.slug}",
+                    detail=f"Выберите размер одежды: {product.slug}",
                 )
 
             base_price = (

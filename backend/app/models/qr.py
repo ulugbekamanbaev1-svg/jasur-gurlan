@@ -29,7 +29,7 @@ class QrEvent(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     event_type: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
-    token: Mapped[str] = mapped_column(String(64), nullable=False, default="farrux")
+    token: Mapped[str] = mapped_column(String(64), nullable=False, default="jasur-gurlan")
 
     # Случайный идентификатор посетителя (cookie на backend или localStorage Mini App).
     visitor_id: Mapped[str | None] = mapped_column(

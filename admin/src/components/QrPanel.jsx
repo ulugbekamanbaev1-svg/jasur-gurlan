@@ -54,7 +54,7 @@ function LabelPreview({ layout, qrSrc, t }) {
     <div className={`qr-label-preview ${isHangtag ? "hangtag" : "sticker"}`}>
       <div className="qr-label-inner">
         {isHangtag && <div className="qr-label-hole" aria-hidden="true" />}
-        <div className="qr-label-brand">FARRUX SHOP</div>
+        <div className="qr-label-brand">JASUR GURLAN</div>
         <div className="qr-label-sub">{t("qrLabelHomeTextile")}</div>
         <div className="qr-label-line" />
         <div className="qr-label-slogan">{t("qrLabelSlogan")}</div>
@@ -196,7 +196,7 @@ export default function QrPanel({ t, lang = "ru" }) {
               </div>
               <div className="qr-main-layout">
                 <div className="qr-preview-box">
-                  {qrSrc ? <img src={qrSrc} alt="Farrux Shop QR" className="qr-preview-img" /> : <div className="qr-label-qrplaceholder">QR</div>}
+                  {qrSrc ? <img src={qrSrc} alt="Jasur Gurlan QR" className="qr-preview-img" /> : <div className="qr-label-qrplaceholder">QR</div>}
                 </div>
                 <div className="qr-main-meta">
                   <p className="admin-note">{t("qrPermanentHint")}</p>
@@ -204,16 +204,16 @@ export default function QrPanel({ t, lang = "ru" }) {
                   <div className="qr-meta-row"><span>{t("qrTelegramLabel")}</span><code>{info.telegram_url || "—"}</code></div>
                   <div className="qr-meta-row"><span>{t("qrStartParamLabel")}</span><code>{info.start_param}</code></div>
                   <div className="qr-downloads">
-                    <button type="button" className="small-button" disabled={downloading === "png"} onClick={() => download("/api/admin/qr/download/png?box_size=20", "farrux-shop-qr.png", "png")}>
+                    <button type="button" className="small-button" disabled={downloading === "png"} onClick={() => download("/api/admin/qr/download/png?box_size=20", "jasur-gurlan-shop-qr.png", "png")}>
                       <Download size={14} /> PNG
                     </button>
-                    <button type="button" className="small-button" disabled={downloading === "svg"} onClick={() => download("/api/admin/qr/download/svg", "farrux-shop-qr.svg", "svg")}>
+                    <button type="button" className="small-button" disabled={downloading === "svg"} onClick={() => download("/api/admin/qr/download/svg", "jasur-gurlan-shop-qr.svg", "svg")}>
                       <Download size={14} /> SVG
                     </button>
-                    <button type="button" className="small-button" disabled={downloading === "hangtag"} onClick={() => download(`/api/admin/qr/download/pdf?layout=hangtag&sheet=true&lang=${lang}`, `farrux-hangtag-sheet-${lang}.pdf`, "hangtag")}>
+                    <button type="button" className="small-button" disabled={downloading === "hangtag"} onClick={() => download(`/api/admin/qr/download/pdf?layout=hangtag&sheet=true&lang=${lang}`, `jasur-gurlan-hangtag-sheet-${lang}.pdf`, "hangtag")}>
                       <Download size={14} /> {t("qrHangtagPdf")}
                     </button>
-                    <button type="button" className="small-button" disabled={downloading === "sticker"} onClick={() => download(`/api/admin/qr/download/pdf?layout=sticker&sheet=true&lang=${lang}`, `farrux-sticker-sheet-${lang}.pdf`, "sticker")}>
+                    <button type="button" className="small-button" disabled={downloading === "sticker"} onClick={() => download(`/api/admin/qr/download/pdf?layout=sticker&sheet=true&lang=${lang}`, `jasur-gurlan-sticker-sheet-${lang}.pdf`, "sticker")}>
                       <Download size={14} /> {t("qrStickerPdf")}
                     </button>
                   </div>
@@ -263,7 +263,7 @@ export default function QrPanel({ t, lang = "ru" }) {
             <section className="products-card analytics-card">
               <div className="products-card-head">
                 <h3>{t("qrHangtagPreview")}</h3>
-                <button type="button" className="small-button" onClick={() => download(`/api/admin/qr/download/pdf?layout=hangtag&lang=${lang}`, `farrux-hangtag-${lang}.pdf`, "hangtag-single")}>
+                <button type="button" className="small-button" onClick={() => download(`/api/admin/qr/download/pdf?layout=hangtag&lang=${lang}`, `jasur-gurlan-hangtag-${lang}.pdf`, "hangtag-single")}>
                   <Download size={14} /> PDF
                 </button>
               </div>
@@ -273,7 +273,7 @@ export default function QrPanel({ t, lang = "ru" }) {
             <section className="products-card analytics-card">
               <div className="products-card-head">
                 <h3>{t("qrStickerPreview")}</h3>
-                <button type="button" className="small-button" onClick={() => download(`/api/admin/qr/download/pdf?layout=sticker&lang=${lang}`, `farrux-sticker-${lang}.pdf`, "sticker-single")}>
+                <button type="button" className="small-button" onClick={() => download(`/api/admin/qr/download/pdf?layout=sticker&lang=${lang}`, `jasur-gurlan-sticker-${lang}.pdf`, "sticker-single")}>
                   <Download size={14} /> PDF
                 </button>
               </div>

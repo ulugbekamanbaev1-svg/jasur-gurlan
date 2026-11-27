@@ -91,7 +91,7 @@ export default function VipCard({ t, lang }) {
         )}
 
         <div className="vip-card-top">
-          <span className="vip-brand">FARRUX SHOP</span>
+          <span className="vip-brand">JASUR GURLAN</span>
           <span className="vip-badge">VIP</span>
         </div>
 

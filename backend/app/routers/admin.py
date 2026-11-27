@@ -953,7 +953,7 @@ async def export_orders(
         media_type = "text/csv; charset=utf-8"
         ext = "csv"
 
-    filename = f"farrux-orders-{date.today().isoformat()}.{ext}"
+    filename = f"jasur-gurlan-orders-{date.today().isoformat()}.{ext}"
     return Response(
         content=content,
         media_type=media_type,
@@ -1348,7 +1348,7 @@ async def export_report(
         media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         ext = "xlsx"
 
-    filename = f"farrux-report-{period}-{date.today().isoformat()}.{ext}"
+    filename = f"jasur-gurlan-report-{period}-{date.today().isoformat()}.{ext}"
     return Response(
         content=content,
         media_type=media_type,
@@ -1470,7 +1470,7 @@ async def save_store_settings(
         setattr(store, field, value.strip() if isinstance(value, str) else value)
 
     if not store.store_name:
-        store.store_name = "Farrux shop (Hozorosp)"
+        store.store_name = "Jasur Gurlan"
 
     await db.commit()
     await db.refresh(store)

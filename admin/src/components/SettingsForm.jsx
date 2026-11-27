@@ -169,10 +169,10 @@ export default function SettingsForm({
 
         <div className="form-grid two">
           {field("instagram", t("settingsInstagram"), {
-            placeholder: "@uytextile"
+            placeholder: "@jasurgurlan"
           })}
           {field("telegram", t("settingsTelegram"), {
-            placeholder: "@uytextile_bot"
+            placeholder: "@jasurgurlan_bot"
           })}
         </div>
       </section>

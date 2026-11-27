@@ -12,6 +12,6 @@ os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost:
 os.environ.setdefault("BOT_TOKEN", "test-token")
 os.environ.setdefault("PUBLIC_API_URL", "https://api.example.com")
 os.environ.setdefault("WEBAPP_URL", "https://shop.example.com")
-os.environ.setdefault("TELEGRAM_BOT_USERNAME", "farrux_test_bot")
-os.environ.setdefault("QR_TOKEN", "farrux")
+os.environ.setdefault("TELEGRAM_BOT_USERNAME", "jasur_gurlan_test_bot")
+os.environ.setdefault("QR_TOKEN", "jasur-gurlan")
 os.environ.setdefault("APP_ENV", "test")

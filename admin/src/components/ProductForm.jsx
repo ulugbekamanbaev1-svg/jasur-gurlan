@@ -9,8 +9,6 @@ function emptyVariant() {
   return {
     id: null,
     label: "",
-    width_cm: "",
-    height_cm: "",
     price: ""
   };
 }
@@ -81,8 +79,7 @@ function initialForm(product, categories, isDuplicate) {
       material_uzc: product.material_uzc,
       image_url: product.image_url,
       images,
-      pricing_type: product.pricing_type,
-      price_per_m2: toText(product.price_per_m2),
+      pricing_type: "piece",
       purchase_price: toText(product.purchase_price),
       custom_size_allowed: product.custom_size_allowed,
       is_active: isDuplicate ? false : product.is_active,
@@ -91,8 +88,6 @@ function initialForm(product, categories, isDuplicate) {
       variants: (product.variants || []).map((variant) => ({
         id: isDuplicate ? null : variant.id,
         label: variant.label,
-        width_cm: toText(variant.width_cm),
-        height_cm: toText(variant.height_cm),
         price: toText(variant.price)
       })),
       colors: (product.colors || []).map((color) => ({
@@ -125,7 +120,6 @@ function initialForm(product, categories, isDuplicate) {
     image_url: "",
     images: [],
     pricing_type: "piece",
-    price_per_m2: "",
     purchase_price: "",
     custom_size_allowed: false,
     is_active: true,
@@ -266,8 +260,6 @@ export default function ProductForm({
       .map((variant) => ({
         id: isDuplicate ? null : variant.id,
         label: variant.label.trim(),
-        width_cm: toNumber(variant.width_cm),
-        height_cm: toNumber(variant.height_cm),
         price: toNumber(variant.price) ?? 0,
         is_active: true
       }));
@@ -286,17 +278,14 @@ export default function ProductForm({
       material_uzc: form.material_uzc.trim(),
       image_url: form.images[0] || form.image_url.trim(),
       images: form.images,
-      pricing_type: form.pricing_type,
-      price_per_m2:
-        form.pricing_type === "area"
-          ? toNumber(form.price_per_m2)
-          : null,
+      pricing_type: "piece",
+      price_per_m2: null,
       purchase_price: toNumber(form.purchase_price) ?? 0,
       custom_size_allowed: form.custom_size_allowed,
       is_active: form.is_active,
       is_featured: form.is_featured,
       in_stock: form.in_stock,
-      variants: form.pricing_type === "area" ? [] : variants,
+      variants,
       colors: form.colors
         .filter(
           (color) =>
@@ -584,18 +573,6 @@ export default function ProductForm({
 
             <div className="form-grid two">
               <label className="admin-field">
-                <span>{t("pricingType")}</span>
-                <select
-                  value={form.pricing_type}
-                  onChange={(event) => update("pricing_type", event.target.value)}
-                >
-                  <option value="piece">{t("pricingPiece")}</option>
-                  <option value="meter">{t("pricingMeter")}</option>
-                  <option value="area">{t("pricingArea")}</option>
-                </select>
-              </label>
-
-              <label className="admin-field">
                 <span>{t("fieldPurchasePrice")}</span>
                 <input
                   type="number"
@@ -607,106 +584,68 @@ export default function ProductForm({
                   }
                 />
               </label>
-
-              {form.pricing_type === "area" && (
-                <label className="admin-field">
-                  <span>{t("pricePerM2")}</span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="1000"
-                    value={form.price_per_m2}
-                    onChange={(event) => update("price_per_m2", event.target.value)}
-                    required
-                  />
-                </label>
-              )}
             </div>
 
             <p className="admin-note">{t("purchasePriceHint")}</p>
 
-            {form.pricing_type !== "area" && (
-              <>
-                <div className="section-head">
-                  <h4>{t("sizesTitle")}</h4>
+            <div className="section-head">
+              <h4>{t("sizesTitle")}</h4>
+              <button
+                type="button"
+                className="small-button"
+                onClick={() =>
+                  setForm((current) => ({
+                    ...current,
+                    variants: [...current.variants, emptyVariant()]
+                  }))
+                }
+              >
+                <Plus size={14} />
+                {t("addSize")}
+              </button>
+            </div>
+
+            <p className="admin-note">{t("meterVariantsHint")}</p>
+
+            <div className="variant-list">
+              {form.variants.map((variant, index) => (
+                <div className="variant-row" key={index}>
+                  <input
+                    type="text"
+                    value={variant.label}
+                    placeholder={t("sizeLabel")}
+                    onChange={(event) =>
+                      updateVariant(index, "label", event.target.value)
+                    }
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value={variant.price}
+                    placeholder={t("sizePrice")}
+                    onChange={(event) =>
+                      updateVariant(index, "price", event.target.value)
+                    }
+                  />
                   <button
                     type="button"
-                    className="small-button"
+                    className="icon-button danger"
+                    aria-label={t("remove")}
                     onClick={() =>
                       setForm((current) => ({
                         ...current,
-                        variants: [...current.variants, emptyVariant()]
+                        variants: current.variants.filter(
+                          (_, itemIndex) => itemIndex !== index
+                        )
                       }))
                     }
                   >
-                    <Plus size={14} />
-                    {t("addSize")}
+                    <Trash2 size={15} />
                   </button>
                 </div>
-
-                {form.pricing_type === "meter" && (
-                  <p className="admin-note">{t("meterVariantsHint")}</p>
-                )}
-
-                <div className="variant-list">
-                  {form.variants.map((variant, index) => (
-                    <div className="variant-row" key={index}>
-                      <input
-                        type="text"
-                        value={variant.label}
-                        placeholder={t("sizeLabel")}
-                        onChange={(event) =>
-                          updateVariant(index, "label", event.target.value)
-                        }
-                      />
-                      <input
-                        type="number"
-                        min="1"
-                        value={variant.width_cm}
-                        placeholder={t("sizeWidth")}
-                        onChange={(event) =>
-                          updateVariant(index, "width_cm", event.target.value)
-                        }
-                      />
-                      <input
-                        type="number"
-                        min="1"
-                        value={variant.height_cm}
-                        placeholder={t("sizeHeight")}
-                        onChange={(event) =>
-                          updateVariant(index, "height_cm", event.target.value)
-                        }
-                      />
-                      <input
-                        type="number"
-                        min="0"
-                        step="1000"
-                        value={variant.price}
-                        placeholder={t("sizePrice")}
-                        onChange={(event) =>
-                          updateVariant(index, "price", event.target.value)
-                        }
-                      />
-                      <button
-                        type="button"
-                        className="icon-button danger"
-                        aria-label={t("remove")}
-                        onClick={() =>
-                          setForm((current) => ({
-                            ...current,
-                            variants: current.variants.filter(
-                              (_, itemIndex) => itemIndex !== index
-                            )
-                          }))
-                        }
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
+              ))}
+            </div>
           </section>
 
           <section className="form-section">

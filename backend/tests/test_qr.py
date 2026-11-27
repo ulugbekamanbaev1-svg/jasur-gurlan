@@ -7,16 +7,19 @@ from app.services.rate_limit import SlidingWindowLimiter
 
 
 def test_qr_url_and_token():
-    assert qr.qr_token() == "farrux"
-    assert qr.qr_url() == "https://api.example.com/qr?t=farrux"
-    assert qr.is_valid_token("farrux")
+    assert qr.qr_token() == "jasur-gurlan"
+    assert qr.qr_url() == "https://api.example.com/qr?t=jasur-gurlan"
+    assert qr.is_valid_token("jasur-gurlan")
     assert not qr.is_valid_token("wrong")
-    assert qr.telegram_start_param() == "qr_farrux"
+    assert qr.telegram_start_param() == "qr_jasur-gurlan"
 
 
 def test_telegram_url_for_username():
-    url = qr.telegram_url_for_username("farrux_test_bot")
-    assert url == "https://t.me/farrux_test_bot?startapp=qr_farrux"
+    url = qr.telegram_url_for_username("jasur_gurlan_test_bot")
+    assert (
+        url
+        == "https://t.me/jasur_gurlan_test_bot?startapp=qr_jasur-gurlan"
+    )
     assert qr.telegram_url_for_username("") == ""
 
 
@@ -28,13 +31,13 @@ def test_visitor_id_validation():
 
 
 def test_generate_qr_png_signature():
-    data = qr.generate_qr_png("https://api.example.com/qr?t=farrux")
+    data = qr.generate_qr_png("https://api.example.com/qr?t=jasur-gurlan")
     assert data.startswith(b"\x89PNG\r\n\x1a\n")
     assert len(data) > 1000
 
 
 def test_generate_qr_svg():
-    data = qr.generate_qr_svg("https://api.example.com/qr?t=farrux")
+    data = qr.generate_qr_svg("https://api.example.com/qr?t=jasur-gurlan")
     text = data.decode("utf-8", errors="ignore").lower()
     assert "<svg" in text
     assert "</svg>" in text
@@ -42,13 +45,13 @@ def test_generate_qr_svg():
 
 def test_build_label_pdfs():
     hangtag = qr.build_label_pdf(
-        "hangtag", "https://api.example.com/qr?t=farrux", 50, 80, 3, False
+        "hangtag", "https://api.example.com/qr?t=jasur-gurlan", 50, 80, 3, False
     )
     sticker = qr.build_label_pdf(
-        "sticker", "https://api.example.com/qr?t=farrux", 50, 50, 3, False
+        "sticker", "https://api.example.com/qr?t=jasur-gurlan", 50, 50, 3, False
     )
     sheet = qr.build_label_pdf(
-        "hangtag", "https://api.example.com/qr?t=farrux", 50, 80, 3, True
+        "hangtag", "https://api.example.com/qr?t=jasur-gurlan", 50, 80, 3, True
     )
 
     for pdf in (hangtag, sticker, sheet):
@@ -97,7 +100,7 @@ def test_log_qr_event_dedupes_order_created():
         log_qr_event(
             db,
             "order_created",
-            "farrux",
+            "jasur-gurlan",
             visitor_id="visitor12345678",
             order_id=99,
         )
@@ -115,7 +118,7 @@ def test_log_qr_event_records_miniapp_open():
         log_qr_event(
             db,
             "miniapp_open",
-            "farrux",
+            "jasur-gurlan",
             visitor_id="visitor12345678",
             dedupe_minutes=30,
             meta="telegram_startapp",

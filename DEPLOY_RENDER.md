@@ -27,7 +27,7 @@
 | `CORS_ORIGINS` | `https://ваш-frontend.onrender.com,https://ваш-admin.onrender.com` |
 | `QR_PUBLIC_BASE_URL` | `https://ваш-backend.onrender.com` (публичный HTTPS backend, где живёт `/qr`; обычно совпадает с `PUBLIC_API_URL`) |
 | `TELEGRAM_BOT_USERNAME` | username бота без `@` (если пусто — backend попробует получить его через `BOT_TOKEN`) |
-| `QR_TOKEN` | `farrux` (НЕ менять после печати этикеток) |
+| `QR_TOKEN` | `jasur-gurlan` (НЕ менять после печати этикеток) |
 | `QR_TELEGRAM_URL` | необязательно: полный URL, куда ведёт QR (можно сменить без перепечатывания) |
 
 Важно: `CORS_ORIGINS` — это точные адреса сайтов, через запятую, без пробелов
@@ -61,14 +61,14 @@
 
 Если при сборке админки не был задан `VITE_API_URL`, на экране входа нажмите
 **«Настройки подключения (адрес сервера)»** и введите адрес backend, например
-`https://farrux-api.onrender.com`. Адрес сохранится в браузере.
+`https://jasur-gurlan-api.onrender.com`. Адрес сохранится в браузере.
 
-## 5. Farrux Shop QR Premium
+## 5. Jasur Gurlan QR
 
 После деплоя backend:
 
 1. Убедитесь, что заданы `PUBLIC_API_URL`/`QR_PUBLIC_BASE_URL` (публичный HTTPS backend) и `BOT_TOKEN` или `TELEGRAM_BOT_USERNAME`.
-2. Проверьте `https://ваш-backend.onrender.com/qr?t=farrux` — должен быть redirect в Telegram Mini App.
+2. Проверьте `https://ваш-backend.onrender.com/qr?t=jasur-gurlan` — должен быть redirect в Telegram Mini App.
 3. Откройте админку → раздел **QR-аналитика**: скачайте PNG/SVG/PDF.
 4. Перед печатью тиража проверьте один тестовый QR камерой iPhone и Android.
 

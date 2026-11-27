@@ -12,18 +12,12 @@ import {
 import QuantityStepper from "../components/QuantityStepper";
 import { FavoriteButton } from "../components/TopBar";
 import { assetUrl, fetchProduct } from "../services/api";
-import { formatArea, formatPrice, localized, toNumber } from "../utils/format";
+import { formatPrice, localized } from "../utils/format";
 import {
   formatQuantity,
   pickPriceTier,
   quantityValue
 } from "../utils/pricing";
-
-const MIN_CM = 20;
-const MAX_CM = 400;
-const MIN_METERS = 0.5;
-const MAX_METERS = 9999;
-const METER_PRESETS = [1, 2, 3, 5, 10, 15, 20];
 
 export default function ProductPage({
   slug,
@@ -38,9 +32,6 @@ export default function ProductPage({
   const [state, setState] = useState("loading");
   const [variantId, setVariantId] = useState(null);
   const [colorId, setColorId] = useState(null);
-  const [width, setWidth] = useState("50");
-  const [height, setHeight] = useState("70");
-  const [meters, setMeters] = useState("1");
   const [qty, setQty] = useState(1);
   const [imageIndex, setImageIndex] = useState(0);
   const [added, setAdded] = useState(false);
@@ -62,7 +53,6 @@ export default function ProductPage({
   useEffect(() => {
     load();
     setQty(1);
-    setMeters("1");
     setAdded(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
@@ -88,40 +78,13 @@ export default function ProductPage({
   const variant = product?.variants.find((item) => item.id === variantId);
   const color = product?.colors.find((item) => item.id === colorId);
 
-  const isArea = product?.pricing_type === "area";
-  const isMeter = product?.pricing_type === "meter";
-  const isPiece = !isArea && !isMeter;
-
-  const area = useMemo(() => {
-    const w = toNumber(width);
-    const h = toNumber(height);
-
-    if (w < MIN_CM || h < MIN_CM || w > MAX_CM || h > MAX_CM) {
-      return 0;
-    }
-
-    return (w * h) / 10000;
-  }, [width, height]);
-
-  const metersNumber = quantityValue(String(meters).replace(",", "."));
-  const metersValid =
-    metersNumber >= MIN_METERS && metersNumber <= MAX_METERS;
-
-  const amount = isMeter
-    ? metersNumber
-    : isArea
-      ? area * qty
-      : qty;
+  const amount = qty;
 
   const basePrice = useMemo(() => {
     if (!product) return 0;
 
-    if (isArea) {
-      return product.price_per_m2 || 0;
-    }
-
     return variant ? variant.price : product.min_price;
-  }, [product, variant, isArea]);
+  }, [product, variant]);
 
   const activeTier = pickPriceTier(product?.price_tiers, amount);
   const unitPrice = activeTier
@@ -159,31 +122,13 @@ export default function ProductPage({
   }
 
   const name = localized(product, "name", lang);
-  const customValid = !isArea || area > 0;
-  const canAdd =
-    customValid &&
-    (!isMeter || metersValid) &&
-    unitPrice > 0 &&
-    product.in_stock !== false;
-
-  const unitLabel = isMeter
-    ? t("meterUnit")
-    : isArea
-      ? `${t("meterUnit")}²`
-      : t("pieceUnit");
+  const canAdd = unitPrice > 0 && product.in_stock !== false;
+  const unitLabel = t("pieceUnit");
 
   const handleAdd = () => {
     if (!canAdd) return;
 
-    const key = [
-      product.slug,
-      isMeter
-        ? `m-${variantId ?? "default"}`
-        : isArea
-          ? `${width}x${height}`
-          : variantId,
-      colorId
-    ].join("|");
+    const key = [product.slug, variantId, colorId].join("|");
 
     onAddToCart(
       {
@@ -194,34 +139,20 @@ export default function ProductPage({
         name_uz: product.name_uz,
         name_uzc: product.name_uzc,
         image_url: product.image_url,
-        variantId: isArea ? null : variantId,
+        variantId,
         colorId,
-        widthCm: isArea
-          ? toNumber(width)
-          : isMeter
-            ? variant?.width_cm ?? null
-            : variant?.width_cm ?? null,
-        heightCm: isArea
-          ? toNumber(height)
-          : isMeter
-            ? null
-            : variant?.height_cm ?? null,
-        meters: isMeter ? metersNumber : null,
-        area: isArea ? area : null,
-        variantLabel: isArea
-          ? `${width}×${height} ${t("cmShort")}`
-          : variant?.label || "",
+        variantLabel: variant?.label || "",
         color_ru: color?.name_ru || "",
         color_uz: color?.name_uz || "",
         color_uzc: color?.name_uzc || "",
         colorHex: color?.hex || "",
-        pricingType: product.pricing_type,
+        pricingType: "piece",
         basePrice,
         tiers: product.price_tiers || [],
         unitPrice,
-        qty: isMeter ? 1 : qty
+        qty
       },
-      isMeter ? 1 : qty
+      qty
     );
 
     try {
@@ -317,79 +248,7 @@ export default function ProductPage({
         <strong>{localized(product, "material", lang)}</strong>
       </div>
 
-      {isArea && (
-        <section className="option-block">
-          <h3>{t("customSizeTitle")}</h3>
-          <p className="option-hint">{t("customSizeHint")}</p>
-
-          <div className="size-inputs">
-            <label>
-              {t("widthCm")}
-              <input
-                type="number"
-                inputMode="numeric"
-                min={MIN_CM}
-                max={MAX_CM}
-                value={width}
-                onChange={(event) => setWidth(event.target.value)}
-              />
-            </label>
-            <label>
-              {t("heightCm")}
-              <input
-                type="number"
-                inputMode="numeric"
-                min={MIN_CM}
-                max={MAX_CM}
-                value={height}
-                onChange={(event) => setHeight(event.target.value)}
-              />
-            </label>
-          </div>
-
-          <div className="calc-box">
-            <div>
-              <span>{t("areaLabel")}</span>
-              <strong>{area > 0 ? `${formatArea(width, height)} м²` : "—"}</strong>
-            </div>
-            <div>
-              <span>{t("calcPrice")}</span>
-              <strong>{formatPrice(lineTotal, lang)}</strong>
-            </div>
-          </div>
-
-          {!customValid && (
-            <p className="form-error">
-              {MIN_CM}–{MAX_CM} {t("cmShort")}
-            </p>
-          )}
-        </section>
-      )}
-
-      {isMeter && product.variants.length > 0 && (
-        <section className="option-block">
-          <h3>{t("fabricWidth")}</h3>
-          <div className="option-row">
-            {product.variants.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`option-button${
-                  item.id === variantId ? " active" : ""
-                }`}
-                onClick={() => setVariantId(item.id)}
-              >
-                <span>{item.label}</span>
-                <strong>
-                  {formatPrice(item.price, lang)} / {t("meterUnit")}
-                </strong>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {isPiece && !isArea && product.variants.length > 0 && (
+      {product.variants.length > 0 && (
         <section className="option-block">
           <h3>{t("productSizes")}</h3>
           <div className="option-row">
@@ -407,60 +266,6 @@ export default function ProductPage({
               </button>
             ))}
           </div>
-        </section>
-      )}
-
-      {isMeter && (
-        <section className="option-block">
-          <h3>{t("metersLabel")}</h3>
-          <p className="option-hint">{t("metersHint")}</p>
-
-          <div className="meters-input-row">
-            <input
-              type="number"
-              inputMode="decimal"
-              min={MIN_METERS}
-              max={MAX_METERS}
-              step="0.5"
-              value={meters}
-              onChange={(event) => setMeters(event.target.value)}
-            />
-            <span>{t("meterUnit")}</span>
-          </div>
-
-          <div className="meter-presets">
-            {METER_PRESETS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className={`meter-chip${
-                  Number(meters) === value ? " active" : ""
-                }`}
-                onClick={() => setMeters(String(value))}
-              >
-                {value} {t("meterUnit")}
-              </button>
-            ))}
-          </div>
-
-          <div className="calc-box">
-            <div>
-              <span>{t("quantity")}</span>
-              <strong>
-                {formatQuantity(metersNumber)} {t("meterUnit")}
-              </strong>
-            </div>
-            <div>
-              <span>{t("calcPrice")}</span>
-              <strong>{formatPrice(lineTotal, lang)}</strong>
-            </div>
-          </div>
-
-          {!metersValid && (
-            <p className="form-error">
-              {t("metersMin", { min: MIN_METERS })}
-            </p>
-          )}
         </section>
       )}
 
@@ -532,13 +337,7 @@ export default function ProductPage({
         <div className="buy-row">
           <div>
             <span className="buy-label">{t("quantity")}</span>
-            {isMeter ? (
-              <strong>
-                {formatQuantity(metersNumber)} {t("meterUnit")}
-              </strong>
-            ) : (
-              <QuantityStepper value={qty} onChange={setQty} />
-            )}
+            <QuantityStepper value={qty} onChange={setQty} />
           </div>
           <div className="buy-total">
             <span className="buy-label">{t("total")}</span>

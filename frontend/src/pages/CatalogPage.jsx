@@ -54,7 +54,7 @@ export default function CatalogPage({
   return (
     <main>
       <section className="page-heading">
-        <span className="eyebrow">UY TEXTILE</span>
+        <span className="eyebrow">JASUR GURLAN</span>
         <h2>{t("catalogTitle")}</h2>
         <p>{t("catalogSubtitle")}</p>
       </section>

@@ -244,7 +244,7 @@ class AnalyticsOut(BaseModel):
 
 
 class StoreSettingsIn(BaseModel):
-    store_name: str = Field(default="Farrux shop (Hozorosp)", max_length=120)
+    store_name: str = Field(default="Jasur Gurlan", max_length=120)
     phone: str = Field(default="", max_length=40)
     address: str = Field(default="", max_length=255)
     working_hours: str = Field(default="", max_length=120)
@@ -254,12 +254,36 @@ class StoreSettingsIn(BaseModel):
     instagram: str = Field(default="", max_length=120)
     telegram: str = Field(default="", max_length=120)
 
-    hero_title_ru: str = Field(default="", max_length=160)
-    hero_title_uz: str = Field(default="", max_length=160)
-    hero_title_uzc: str = Field(default="", max_length=160)
-    hero_text_ru: str = Field(default="", max_length=2000)
-    hero_text_uz: str = Field(default="", max_length=2000)
-    hero_text_uzc: str = Field(default="", max_length=2000)
+    hero_title_ru: str = Field(
+        default="Стиль начинается с одежды", max_length=160
+    )
+    hero_title_uz: str = Field(
+        default="Uslub kiyimdan boshlanadi", max_length=160
+    )
+    hero_title_uzc: str = Field(
+        default="Услуб кийимдан бошланади", max_length=160
+    )
+    hero_text_ru: str = Field(
+        default=(
+            "Футболки, рубашки и одежда для всей семьи — "
+            "качество и комфорт на каждый день."
+        ),
+        max_length=2000,
+    )
+    hero_text_uz: str = Field(
+        default=(
+            "Futbolkalar, ko'ylaklar va butun oila uchun kiyimlar — "
+            "har kuni sifat va qulaylik."
+        ),
+        max_length=2000,
+    )
+    hero_text_uzc: str = Field(
+        default=(
+            "Футболкалар, кўйлаклар ва бутун оила учун кийимлар — "
+            "ҳар куни сифат ва қулайлик."
+        ),
+        max_length=2000,
+    )
 
     banner_active: bool = False
     banner_text_ru: str = Field(default="", max_length=200)
@@ -275,11 +299,11 @@ class StoreSettingsIn(BaseModel):
     cart_reminder_day_enabled: bool = True
     cart_reminder_evening_enabled: bool = True
 
-    # Farrux QR Referral
+    # QR Referral
     referral_enabled: bool = True
     referral_reward_amount: int = Field(default=50000, ge=0, le=100_000_000)
 
-    # Farrux VIP (visual-only statuses)
+    # VIP (visual-only statuses)
     vip_criterion: Literal["amount", "count"] = "amount"
     vip_silver_threshold: int = Field(default=0, ge=0, le=1_000_000_000)
     vip_gold_threshold: int = Field(default=1_000_000, ge=0, le=1_000_000_000)

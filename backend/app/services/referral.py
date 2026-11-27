@@ -81,7 +81,7 @@ async def _notify_referral_reward(referrer_telegram_id: int) -> None:
         return
     text = (
         "🎉 Tabriklaymiz!\n"
-        "Do‘stingiz Farrux Shop orqali xaridni muvaffaqiyatli yakunladi.\n"
+        "Do‘stingiz Jasur Gurlan orqali xaridni muvaffaqiyatli yakunladi.\n"
         "Sizning bonus hisobingizga yangi bonus qo‘shildi! ❤️"
     )
     try:

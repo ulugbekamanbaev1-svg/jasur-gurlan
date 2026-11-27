@@ -70,7 +70,7 @@ async def notify_vip_upgrade(telegram_id: int, new_level: str) -> None:
     label = VIP_LABELS.get(new_level, new_level.upper())
     text = (
         "🎉 Tabriklaymiz!\n"
-        "Sizning Farrux Shop VIP darajangiz oshdi!\n"
+        "Sizning Jasur Gurlan VIP darajangiz oshdi!\n"
         f"Yangi maqomingiz: {label}.\n"
         "Bizni tanlaganingiz uchun rahmat! ❤️"
     )

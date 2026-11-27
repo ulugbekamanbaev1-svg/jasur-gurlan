@@ -142,9 +142,9 @@ def _make_referral_card_png(data: str, code: str) -> bytes:
         x = (W - (bbox[2] - bbox[0])) / 2
         draw.text((x, y), text, font=f, fill=fill)
 
-    center("FARRUX SHOP", 110, title_f, gold)
+    center("JASUR GURLAN", 110, title_f, gold)
     center("Do‘stlarni taklif qiling", 210, sub_f, white)
-    center("Sifatli uy tekstili", 260, small_f, "#d9c27a")
+    center("Sifatli kiyimlar", 260, small_f, "#d9c27a")
 
     qr_img = _make_qr_image(data).resize((560, 560))
     # white plate
@@ -152,9 +152,9 @@ def _make_referral_card_png(data: str, code: str) -> bytes:
     img.paste(qr_img, (170, 380))
 
     center("QR kodni skanerlang", 1015, body_f, white)
-    center("va Farrux Shop'da xarid qiling", 1055, body_f, white)
+    center("va Jasur Gurlan'da xarid qiling", 1055, body_f, white)
     center(f"Taklif kodi: {code}", 1145, code_f, gold)
-    center("Farrux Shop — uy uchun qulaylik", 1245, small_f, "#d9c27a")
+    center("Jasur Gurlan — uy uchun qulaylik", 1245, small_f, "#d9c27a")
 
     buf = BytesIO()
     img.save(buf, format="PNG")
@@ -170,7 +170,7 @@ async def referral_qr_png(
     code = await ensure_user_referral_code(db, user)
     await db.commit()
     png = _make_referral_card_png(_referral_link(code), code)
-    return Response(content=png, media_type="image/png", headers={"Content-Disposition": f'attachment; filename="farrux-referral-{code}.png"'})
+    return Response(content=png, media_type="image/png", headers={"Content-Disposition": f'attachment; filename="jasur-gurlan-referral-{code}.png"'})
 
 
 @router.get("/qr/pdf")
@@ -199,4 +199,4 @@ async def referral_qr_pdf(
     c.rect(2*mm, 2*mm, w-4*mm, h-4*mm, fill=0, stroke=1)
     c.showPage()
     c.save()
-    return Response(content=buf.getvalue(), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="farrux-referral-{code}.pdf"'})
+    return Response(content=buf.getvalue(), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="jasur-gurlan-referral-{code}.pdf"'})

@@ -27,7 +27,7 @@ export default function CartPage({
     return (
       <main>
         <div className="page-heading">
-          <span className="eyebrow">UY TEXTILE</span>
+          <span className="eyebrow">JASUR GURLAN</span>
           <h2>{t("cartTitle")}</h2>
         </div>
 
@@ -51,7 +51,7 @@ export default function CartPage({
     <main>
       <div className="page-heading cart-heading">
         <div>
-          <span className="eyebrow">UY TEXTILE</span>
+          <span className="eyebrow">JASUR GURLAN</span>
           <h2>{t("cartTitle")}</h2>
           <p>{t("itemsCount", { count })}</p>
         </div>

@@ -1,8 +1,8 @@
 
 {
-  "name": "Farrux Shop",
-  "short_name": "Farrux",
-  "description": "Онлайн-магазин домашнего текстиля",
+  "name": "Jasur Gurlan",
+  "short_name": "Jasur Gurlan",
+  "description": "Онлайн-магазин одежды: футболки, рубашки и аксессуары",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

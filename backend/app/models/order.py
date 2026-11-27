@@ -48,7 +48,7 @@ class Order(Base):
         String(64), nullable=True, index=True
     )
 
-    # Farrux Order Calendar: optional planning dates (do not replace created_at)
+    # Order Calendar: optional planning dates (do not replace created_at)
     planned_delivery_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

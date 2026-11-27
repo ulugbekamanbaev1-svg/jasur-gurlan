@@ -168,7 +168,7 @@ export default function ProfilePage({
   return (
     <main className="profile-page">
       <div className="page-heading">
-        <span className="eyebrow">FARRUX SHOP</span>
+        <span className="eyebrow">JASUR GURLAN</span>
         <h2>{t("profileTitle")}</h2>
       </div>
 

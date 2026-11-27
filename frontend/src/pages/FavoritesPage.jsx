@@ -14,7 +14,7 @@ export default function FavoritesPage({
   return (
     <main>
       <div className="page-heading">
-        <span className="eyebrow">UY TEXTILE</span>
+        <span className="eyebrow">JASUR GURLAN</span>
         <h2>{t("favoritesTitle")}</h2>
       </div>
 

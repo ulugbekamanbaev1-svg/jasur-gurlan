@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="T-shirt">
+  <rect width="800" height="800" fill="#efe9df"/>
+  <circle cx="640" cy="150" r="120" fill="#e3dbcd"/>
+  <rect x="0" y="620" width="800" height="180" fill="#e3dbcd"/>
+  <g transform="translate(400 390)">
+    <path d="M-150 -190 L-70 -230 Q0 -195 70 -230 L150 -190 L235 -110 L170 -30 L130 -75 L145 210 Q0 245 -145 210 L-130 -75 L-170 -30 L-235 -110 Z"
+          fill="#faf7f0" stroke="#d9d0c0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-70 -230 Q0 -170 70 -230" fill="none" stroke="#d9d0c0" stroke-width="5"/>
+    <path d="M-110 20 Q0 55 110 20" fill="none" stroke="#e6ddcd" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

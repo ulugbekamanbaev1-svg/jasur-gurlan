@@ -178,7 +178,7 @@ export default function CheckoutPage({
       <BackBar t={t} onBack={onBack} />
 
       <div className="page-heading">
-        <span className="eyebrow">UY TEXTILE</span>
+        <span className="eyebrow">JASUR GURLAN</span>
         <h2>{t("checkoutTitle")}</h2>
         <p>{t("checkoutSubtitle")}</p>
       </div>
