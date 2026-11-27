@@ -13,16 +13,13 @@ import {
 import { fetchCurrencyRates } from "../services/api";
 import "./CurrencyPage.css";
 
-const CURRENCIES = ["USD", "EUR", "RUB", "KZT", "CNY", "GBP", "TRY", "CHF"];
+const CURRENCIES = ["USD", "EUR", "RUB", "KZT", "GBP"];
 const CURRENCY_META = {
-  USD: { flag: "????", label: "USD" },
-  EUR: { flag: "????", label: "EUR" },
-  RUB: { flag: "????", label: "RUB" },
-  KZT: { flag: "????", label: "KZT" },
-  CNY: { flag: "????", label: "CNY" },
-  GBP: { flag: "????", label: "GBP" },
-  TRY: { flag: "????", label: "TRY" },
-  CHF: { flag: "????", label: "CHF" },
+  USD: { flag: "🇺🇸", label: "USD" },
+  EUR: { flag: "🇪🇺", label: "EUR" },
+  RUB: { flag: "🇷🇺", label: "RUB" },
+  KZT: { flag: "🇰🇿", label: "KZT" },
+  GBP: { flag: "🇬🇧", label: "GBP" },
 };
 
 function fmtRate(value) {
