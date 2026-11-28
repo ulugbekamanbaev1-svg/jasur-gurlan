@@ -1,19 +1,10 @@
 import { useEffect, useState } from "react";
 import {
-  BadgeDollarSign,
   ChevronRight,
-  Clock,
-  CreditCard,
   Download,
-  Instagram,
-  MapPin,
   PackageSearch,
-  Phone,
-  Send,
   Smartphone,
   Sparkles,
-  Truck,
-  Users,
   Wifi,
   WifiOff,
   X
@@ -21,8 +12,6 @@ import {
 
 import { fetchStoreSettings } from "../services/api";
 import { openExternalLink } from "../utils/telegram";
-import ReferralSection from "../components/ReferralSection";
-import VipCard from "../components/VipCard";
 import "./ProfilePage.css";
 
 function socialHandle(value) {
@@ -209,10 +198,6 @@ export default function ProfilePage({
         </div>
       </section>
 
-      <VipCard t={t} lang={lang} />
-
-      <ReferralSection t={t} lang={lang} />
-
       <section className="lux-card lux-quick">
         <div className="lux-section-head">
           <span className="lux-icon">
@@ -237,23 +222,6 @@ export default function ProfilePage({
           </span>
           <ChevronRight size={18} className="lux-quick-arrow" />
         </button>
-
-        <button
-          type="button"
-          className="lux-quick-row"
-          onClick={onCurrency}
-        >
-          <span className="lux-quick-icon">
-            <BadgeDollarSign size={18} />
-          </span>
-          <span className="lux-quick-text">
-            <strong>{t("currencyTitle")}</strong>
-            <small>{t("currencyProfileHint")}</small>
-          </span>
-          <ChevronRight size={18} className="lux-quick-arrow" />
-        </button>
-
-
 
         <button
           type="button"
